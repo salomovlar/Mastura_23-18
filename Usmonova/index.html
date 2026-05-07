@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilim markazi - Kitob do'koni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .nav-brand {
+            font-size: 28px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 80%;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .fairy-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .fairy-text {
+            position: absolute;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.05);
+            font-weight: bold;
+            animation: float 20s infinite linear;
+            white-space: nowrap;
+        }
+
+        .fairy-text:nth-child(1) { top: 10%; animation-delay: 0s; }
+        .fairy-text:nth-child(2) { top: 30%; animation-delay: -5s; font-size: 80px; }
+        .fairy-text:nth-child(3) { top: 50%; animation-delay: -10s; }
+        .fairy-text:nth-child(4) { top: 70%; animation-delay: -15s; font-size: 70px; }
+        .fairy-text:nth-child(5) { top: 90%; animation-delay: -7s; }
+
+        @keyframes float {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            margin-bottom: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .store-name {
+            font-size: 72px;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4); }
+            to { text-shadow: 0 0 50px rgba(255, 215, 0, 1), 0 0 80px rgba(255, 215, 0, 0.6); }
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #e0e0e0;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .fairy-quote {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin-top: 20px;
+            padding: 20px;
+            border-left: 3px solid #ffd700;
+            display: inline-block;
+        }
+
+        .stats-section {
+            margin-top: 50px;
+        }
+
+        .stats-title {
+            text-align: center;
+            font-size: 42px;
+            color: #ffd700;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .stat-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .stat-label {
+            font-size: 22px;
+            color: #e0e0e0;
+            font-style: italic;
+        }
+
+        .magic-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .book-decoration {
+            font-size: 100px;
+            position: fixed;
+            opacity: 0.1;
+            animation: floatBook 15s infinite linear;
+        }
+
+        .book-decoration:nth-child(1) { top: 20%; left: 5%; animation-delay: 0s; }
+        .book-decoration:nth-child(2) { top: 60%; right: 5%; animation-delay: -7s; }
+        .book-decoration:nth-child(3) { bottom: 10%; left: 10%; animation-delay: -3s; }
+
+        @keyframes floatBook {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="fairy-background">
+        <div class="fairy-text">✨ Uchqunlar ichida yashiringan hikmatlar ✨</div>
+        <div class="fairy-text">📖 Ertaklar olami sizni kutyapti 📖</div>
+        <div class="fairy-text">🌟 Bilim - eng katta boylik 🌟</div>
+        <div class="fairy-text">🧚‍♀️ Sehrli kitoblar dunyosi 🧚‍♀️</div>
+        <div class="fairy-text">💫 O'qish - muvaffaqiyat kaliti 💫</div>
+    </div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="book-decoration">📚</div>
+    <div class="book-decoration">📕</div>
+    <div class="book-decoration">📗</div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📚 Ilim markazi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active">Bosh sahifa</a></li>
+            <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+            <li><a href="buyurtma.html" class="nav-link">Buyurtma berish</a></li>
+            <li><a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="store-name">Ilim markazi</h1>
+            <p class="subtitle">Kitoblar sarguzashti boshlanadi...</p>
+            <p class="fairy-quote">"Har bir kitob - yangi ertak, har bir sahifa - yangi kashfiyot"</p>
+        </header>
+
+        <section class="stats-section">
+            <h2 class="stats-title">📊 Do'kon statistikasi</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="magic-border"></div>
+                    <span class="stat-icon">📚</span>
+                    <div class="stat-number">1,250</div>
+                    <div class="stat-label">Jami kitoblar soni</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="magic-border"></div>
+                    <span class="stat-icon">✅</span>
+                    <div class="stat-number">850</div>
+                    <div class="stat-label">Sotilgan kitoblar</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="magic-border"></div>
+                    <span class="stat-icon">📦</span>
+                    <div class="stat-number">400</div>
+                    <div class="stat-label">Qolgan kitoblar</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="magic-border"></div>
+                    <span class="stat-icon">🏪</span>
+                    <div class="stat-number">Ilim markazi</div>
+                    <div class="stat-label">Kitob do'koni nomi</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Ilim markazi - Bilim bilan yoriting dunyoni ✨</p>
+        </footer>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

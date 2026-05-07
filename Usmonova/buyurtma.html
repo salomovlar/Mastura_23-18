@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma berish - Ilim markazi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .nav-brand {
+            font-size: 28px;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 80%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 48px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .order-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 18px;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .form-select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border: none;
+            border-radius: 15px;
+            color: #1a1a2e;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Ilim markazi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Bosh sahifa</a></li>
+            <li><a href="katalog.html" class="nav-link">Katalog</a></li>
+            <li><a href="buyurtma.html" class="nav-link active">Buyurtma berish</a></li>
+            <li><a href="biz-haqimizda.html" class="nav-link">Biz haqimizda</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">📝 Buyurtma berish</h1>
+        <p class="page-subtitle">Sehrli kitoblaringizni buyurtma qiling</p>
+
+        <form class="order-form" onsubmit="submitOrder(event)">
+            <div class="form-group">
+                <label class="form-label">Ismingiz</label>
+                <input type="text" class="form-input" placeholder="To'liq ismingizni kiriting" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Telefon raqamingiz</label>
+                <input type="tel" class="form-input" placeholder="+998 90 123 45 67" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Kitob nomini tanlang</label>
+                <select class="form-select" required>
+                    <option value="">Kitobni tanlang</option>
+                    <option>Alpomish - 45,000 so'm</option>
+                    <option>O'tkan kunlar - 55,000 so'm</option>
+                    <option>Mehrobdan chayon - 40,000 so'm</option>
+                    <option>Qobusnoma - 60,000 so'm</option>
+                    <option>Bolalar ertaklari - 35,000 so'm</option>
+                    <option>Matematika qiyinchiliklari - 75,000 so'm</option>
+                    <option>Qur'on tarjimasi - 50,000 so'm</option>
+                    <option>Ingliz tili lug'ati - 85,000 so'm</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Soni</label>
+                <input type="number" class="form-input" min="1" max="100" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Yetkazib berish manzili</label>
+                <textarea class="form-textarea" placeholder="To'liq manzilingizni kiriting" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Qo'shimcha izoh (ixtiyoriy)</label>
+                <textarea class="form-textarea" placeholder="Qo'shimcha ma'lumotlar"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">✨ Buyurtmani yuborish</button>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Ilim markazi - Bilim bilan yoriting dunyoni ✨</p>
+    </footer>
+
+    <script>
+        function submitOrder(event) {
+            event.preventDefault();
+            alert('✨ Buyurtmangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Ilim markazi - Kitob do'koni{% endblock %}
+
+{% block content %}
+<header class="header">
+    <h1 class="store-name">Ilim markazi</h1>
+    <p class="subtitle">Kitoblar sarguzashti boshlanadi...</p>
+    <p class="fairy-quote">"Har bir kitob - yangi ertak, har bir sahifa - yangi kashfiyot"</p>
+</header>
+
+<style>
+    .header {
+        text-align: center;
+        padding: 60px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        margin-bottom: 50px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .store-name {
+        font-size: 72px;
+        color: #ffd700;
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4);
+        margin-bottom: 20px;
+        font-weight: bold;
+        letter-spacing: 5px;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4); }
+        to { text-shadow: 0 0 50px rgba(255, 215, 0, 1), 0 0 80px rgba(255, 215, 0, 0.6); }
+    }
+
+    .subtitle {
+        font-size: 28px;
+        color: #e0e0e0;
+        font-style: italic;
+        margin-bottom: 10px;
+    }
+
+    .fairy-quote {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.7);
+        font-style: italic;
+        margin-top: 20px;
+        padding: 20px;
+        border-left: 3px solid #ffd700;
+        display: inline-block;
+    }
+
+    .stats-section {
+        margin-top: 50px;
+    }
+
+    .stats-title {
+        text-align: center;
+        font-size: 42px;
+        color: #ffd700;
+        margin-bottom: 40px;
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .stat-card:hover::before {
+        opacity: 1;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+        border-color: #ffd700;
+    }
+
+    .stat-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .stat-number {
+        font-size: 56px;
+        font-weight: bold;
+        color: #ffd700;
+        margin: 20px 0;
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .stat-label {
+        font-size: 22px;
+        color: #e0e0e0;
+        font-style: italic;
+    }
+
+    .magic-border {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+</style>
+
+<section class="stats-section">
+    <h2 class="stats-title">📊 Do'kon statistikasi</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="magic-border"></div>
+            <span class="stat-icon">📚</span>
+            <div class="stat-number">{{ total_books }}</div>
+            <div class="stat-label">Jami kitoblar soni</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="magic-border"></div>
+            <span class="stat-icon">✅</span>
+            <div class="stat-number">{{ sold_books }}</div>
+            <div class="stat-label">Sotilgan kitoblar</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="magic-border"></div>
+            <span class="stat-icon">📦</span>
+            <div class="stat-number">{{ remaining_books }}</div>
+            <div class="stat-label">Qolgan kitoblar</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="magic-border"></div>
+            <span class="stat-icon">🏪</span>
+            <div class="stat-number">Ilim markazi</div>
+            <div class="stat-label">Kitob do'koni nomi</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

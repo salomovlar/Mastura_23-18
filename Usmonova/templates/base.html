@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ilim markazi - Kitob do'koni{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="fairy-background">
+        <div class="fairy-text">✨ Uchqunlar ichida yashiringan hikmatlar ✨</div>
+        <div class="fairy-text">📖 Ertaklar olami sizni kutyapti 📖</div>
+        <div class="fairy-text">🌟 Bilim - eng katta boylik 🌟</div>
+        <div class="fairy-text">🧚‍♀️ Sehrli kitoblar dunyosi 🧚‍♀️</div>
+        <div class="fairy-text">💫 O'qish - muvaffaqiyat kaliti 💫</div>
+    </div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="book-decoration">📚</div>
+    <div class="book-decoration">📕</div>
+    <div class="book-decoration">📗</div>
+
+    <nav class="navbar">
+        <div class="nav-brand">📚 Ilim markazi</div>
+        <ul class="nav-menu">
+            <li><a href="{% url 'index' %}" class="nav-link {% if request.path == '/' %}active{% endif %}">Bosh sahifa</a></li>
+            <li><a href="{% url 'catalog' %}" class="nav-link {% if 'catalog' in request.path %}active{% endif %}">Katalog</a></li>
+            <li><a href="{% url 'order_create' %}" class="nav-link {% if 'order' in request.path %}active{% endif %}">Buyurtma berish</a></li>
+            <li><a href="{% url 'about' %}" class="nav-link {% if 'about' in request.path %}active{% endif %}">Biz haqimizda</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 Ilim markazi - Bilim bilan yoriting dunyoni ✨</p>
+    </footer>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

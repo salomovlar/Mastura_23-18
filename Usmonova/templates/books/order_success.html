@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyurtma qabul qilindi - Ilim markazi{% endblock %}
+
+{% block extra_css %}
+<style>
+    .success-container {
+        text-align: center;
+        padding: 80px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        max-width: 600px;
+        margin: 60px auto;
+    }
+
+    .success-icon {
+        font-size: 100px;
+        margin-bottom: 30px;
+        display: block;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    .success-title {
+        font-size: 48px;
+        color: #ffd700;
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .success-text {
+        font-size: 20px;
+        color: #e0e0e0;
+        line-height: 1.8;
+        margin-bottom: 40px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        border: none;
+        border-radius: 25px;
+        color: #1a1a2e;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-family: 'Georgia', serif;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="success-container">
+    <span class="success-icon">✨</span>
+    <h1 class="success-title">Buyurtmangiz qabul qilindi!</h1>
+    <p class="success-text">
+        Rahmat! Sizning buyurtmangiz muvaffaqiyatli qabul qilindi.<br>
+        Tez orada administratorlarimiz siz bilan bog'lanishadi.
+    </p>
+    <a href="{% url 'index' %}" class="back-btn">🏠 Bosh sahifaga qaytish</a>
+</div>
+{% endblock %}
